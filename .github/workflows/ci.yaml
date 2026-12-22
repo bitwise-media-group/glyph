@@ -59,7 +59,7 @@ jobs:
           # an exact version, and no sha256 input: the action then verifies the
           # download against the release's Sigstore-signed packslip, a check a
           # sha256 input would replace with a bare hash comparison
-          version: v2026.12.12
+          version: v2026.12.13
           install_args: aqua:yonaskolb/XcodeGen
 
       - name: Check Glyph.xcodeproj matches project.yml
