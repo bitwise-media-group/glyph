@@ -20,8 +20,8 @@ personal software, not a medical device.
   - **Xcode Cloud** builds and tests the app on pull requests, sends merges to `main` to TestFlight, and builds `v*`
     tags for the App Store. Its workflows live in App Store Connect, managed through the API, not in the repo. The
     pull-request and TestFlight workflows start only when a build input changes: `App/`, `Sources/`, `Tests/`,
-    `ci_scripts/`, `Glyph.xcodeproj/`, `design/app-icon/`, `Package.swift` or `Package.resolved`. If you add a path
-    the build reads, add it to both workflows' files-and-folders rule too. Tag builds always run.
+    `ci_scripts/`, `Glyph.xcodeproj/`, `design/app-icon/`, `Package.swift` or `Package.resolved`. If you add a path the
+    build reads, add it to both workflows' files-and-folders rule too. Tag builds always run.
 - The other workflows in `.github/workflows/` are thin callers of `bitwise-media-group/github-workflows`, pinned by SHA:
   `release` (release-please and the docs site), `security` (CodeQL over the workflows only, since Swift needs macOS),
   `merge` and `merge-review-ack` (the signed fast-forward `/merge` and `/auto-merge`), `renovate` and `add-to-project`.
@@ -45,6 +45,9 @@ personal software, not a medical device.
 - **One BLE client per sensor.** LibreLink's Bluetooth permission must be off, or it takes the connection. Glyph never
   activates sensors: it refuses a sensor that hasn't been started.
 - **The unlock counter is saved before the BLE unlock write.** The sensor rejects a reused count.
+- **No SQLite in the App Group.** The SwiftData store lives in Application Support: iOS kills a suspended app holding a
+  lock in a shared container (`0xdead10cc`). Share data with the widgets through `widget-snapshot.json` or
+  `UserDefaults`. Wrap new background store work in `BackgroundWork.run`.
 - **Readings are keyed by (serial, sensor age)**, the sensor's own minute counter. That key drives dedupe, back-fill and
   the HealthKit sync identifier.
 - **Layout switches on `horizontalSizeClass` only**, never on the device, orientation or `UIScreen`. `ArrangementView`

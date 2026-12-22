@@ -108,6 +108,11 @@ Every reading, live or back-filled, goes through `ReadingPipeline` in this order
 Settings live in the App Group's `UserDefaults`, so the widgets use the same unit and target range. Sensor secrets live
 in SwiftData, not in defaults.
 
+The SwiftData store lives in the app's own Application Support directory, not the App Group. iOS kills a suspended app
+that holds a SQLite lock in a shared container (`0xdead10cc`), and Glyph saves in the background every minute. Each
+Bluetooth event and each save also runs inside a background task (`BackgroundWork`), so iOS lets it finish before
+suspending the app. Earlier builds kept the store in the App Group, and `StoreRelocation` moves it on the first launch.
+
 ## The layout
 
 The root is a plain `TabView` with a `NavigationStack` per section. There's **no custom navigation chrome**: on the
