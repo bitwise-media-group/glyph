@@ -13,12 +13,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/yonaskolb/XcodeGen/releases/download/2.46.0/xcodegen.zip"
 url_api = "https://api.github.com/repos/yonaskolb/XcodeGen/releases/assets/478866069"
 
-[tools."aqua:yonaskolb/XcodeGen"."platforms.macos-x64"]
-checksum = "sha256:4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806"
-checksum_source = "mise-versions"
-url = "https://github.com/yonaskolb/XcodeGen/releases/download/2.46.0/xcodegen.zip"
-url_api = "https://api.github.com/repos/yonaskolb/XcodeGen/releases/assets/478866069"
-
 [[tools.swift]]
 version = "6.4.4"
 backend = "core:swift"
