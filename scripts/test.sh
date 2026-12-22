@@ -19,10 +19,33 @@ rm -f coverage/xunit.xml
 
 bin=$(swift build --show-bin-path)
 profile="$bin/codecov/default.profdata"
-if [ -d "$bin/GlyphPackageTests.xctest/Contents/MacOS" ]; then
-  binary="$bin/GlyphPackageTests.xctest/Contents/MacOS/GlyphPackageTests" # macOS bundle
-else
-  binary="$bin/GlyphPackageTests.xctest" # Linux executable
+
+# The binaries that hold the coverage mapping. SwiftPM's native build system
+# makes one GlyphPackageTests product; Swift Build, now the default (6.4
+# deprecates native), makes one per test target. Per product, the first that
+# exists wins:
+#   <name>.xctest/Contents/MacOS/<name>  macOS, either build system
+#   <name>.so                            Linux, Swift Build: the library that
+#                                        <name>-test-runner loads, which holds
+#                                        the test code (the launcher doesn't)
+#   <name>.xctest                        Linux, native: the executable itself
+set --
+for dir in GlyphPackageTests Tests/*/; do
+  name=$(basename "$dir")
+  for candidate in "$bin/$name.xctest/Contents/MacOS/$name" "$bin/$name.so" "$bin/$name.xctest"; do
+    if [ -f "$candidate" ]; then
+      if [ $# -eq 0 ]; then
+        set -- "$candidate"
+      else
+        set -- "$@" -object "$candidate"
+      fi
+      break
+    fi
+  done
+done
+if [ $# -eq 0 ]; then
+  echo "test: no test binary under $bin to read coverage from" >&2
+  exit 1
 fi
 
 llvm_cov=$(command -v llvm-cov || true)
@@ -36,7 +59,7 @@ if [ -z "$llvm_cov" ]; then
   fi
 fi
 
-"$llvm_cov" export -format=lcov -instr-profile "$profile" "$binary" \
+"$llvm_cov" export -format=lcov -instr-profile "$profile" "$@" \
   -ignore-filename-regex '(\.build|Tests)/' >coverage/lcov.info
 
 "$(dirname "$0")/lcov-to-cobertura.sh" "$(pwd)/" <coverage/lcov.info >coverage/cobertura-coverage.xml
