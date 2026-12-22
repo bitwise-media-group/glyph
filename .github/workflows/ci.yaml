@@ -37,7 +37,7 @@ permissions:
 
 jobs:
   ci:
-    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@35d8e9a1ce772f67f97e73484dc5b7a50c29e0f3 # v8.1.1
+    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@08836487d2ae5f92ae1d635ec0f43d2777577f5b # v9.0.0
 
   xcodeproj:
     name: xcodeproj
@@ -54,12 +54,12 @@ jobs:
 
       # Only XcodeGen is installed: the Swift pin is for the Linux jobs.
       - name: Setup mise
-        uses: jdx/mise-action@6612f0ef07ed2a736cd1e00a94a065522dd41195 # v5.2.5
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: v2026.10.25
-          # sha256 of the macos-arm64 mise binary for the version above, from the
-          # release's SHASUMS256.txt
-          sha256: 8a3ef00765b009278197aba627ac00d6e9c63f6aeb04d4f4b2cfe0e59ddc2fd6
+          # an exact version, and no sha256 input: the action then verifies the
+          # download against the release's Sigstore-signed packslip, a check a
+          # sha256 input would replace with a bare hash comparison
+          version: v2026.12.12
           install_args: aqua:yonaskolb/XcodeGen
 
       - name: Check Glyph.xcodeproj matches project.yml
