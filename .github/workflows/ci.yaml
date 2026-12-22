@@ -37,7 +37,7 @@ permissions:
 
 jobs:
   ci:
-    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@35d8e9a1ce772f67f97e73484dc5b7a50c29e0f3 # v8.1.1
+    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@08836487d2ae5f92ae1d635ec0f43d2777577f5b # v9.0.0
 
   xcodeproj:
     name: xcodeproj
