@@ -214,7 +214,10 @@ final class SensorController: UnlockCounter {
         listeners.append(
             Task { [weak self] in
                 for await event in stream {
-                    await self?.handle(event)
+                    guard let self else { return }
+                    // Most events fetch or save, often in the background
+                    // after a Bluetooth wake.
+                    await BackgroundWork.run("Sensor event") { await self.handle(event) }
                 }
             })
     }
@@ -334,7 +337,7 @@ final class SensorController: UnlockCounter {
 
     private func save() {
         do {
-            try context.save()
+            try BackgroundWork.run("Save sensor") { try context.save() }
         } catch {
             log.error("save failed: \(error.localizedDescription, privacy: .public)")
         }

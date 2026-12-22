@@ -26,6 +26,7 @@
 		5F038F2D70855E261B2DD2A0 /* ReadingPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9429ECFF89175B25F548712A /* ReadingPipeline.swift */; };
 		61E86A811E26D763E5BC5CDD /* GlyphApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41E005BC20D0C077396A402F /* GlyphApp.swift */; };
 		702D57583A22C3FAF356D412 /* GlyphWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 83ADFEF8E590D25977F64081 /* GlyphWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		742A2D5968E4A55DD058415D /* BackgroundWork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8684DBC3F9A2421438A836B2 /* BackgroundWork.swift */; };
 		74FBFCF3060C965EE37657C2 /* GlucoseRangeChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A6E441CFA0643A5594EC55A /* GlucoseRangeChart.swift */; };
 		7628AB482F4A656530F0A8EA /* CalibrationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FB71649C4235BC3AC7752C /* CalibrationCard.swift */; };
 		771821B898ED3310022867DC /* GlyphWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA2616DB82CECB861A1BE5A /* GlyphWidgetsBundle.swift */; };
@@ -108,6 +109,7 @@
 		83451750B09827A00EBA334A /* LiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityController.swift; sourceTree = "<group>"; };
 		83ADFEF8E590D25977F64081 /* GlyphWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = GlyphWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		85669C114D8F6754A12A176B /* GlucoseLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlucoseLiveActivity.swift; sourceTree = "<group>"; };
+		8684DBC3F9A2421438A836B2 /* BackgroundWork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundWork.swift; sourceTree = "<group>"; };
 		9429ECFF89175B25F548712A /* ReadingPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingPipeline.swift; sourceTree = "<group>"; };
 		96DD07AA47D1A1260B9E3172 /* FrameCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameCapture.swift; sourceTree = "<group>"; };
 		98AC75D232DD43C1CCB5336A /* AlertNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertNotifier.swift; sourceTree = "<group>"; };
@@ -406,6 +408,7 @@
 		EC69489484975991952C7D60 /* Store */ = {
 			isa = PBXGroup;
 			children = (
+				8684DBC3F9A2421438A836B2 /* BackgroundWork.swift */,
 				0F3E1206913F413B5932BED3 /* Models.swift */,
 				FFADF0058578A0BC53AEFF3F /* Persistence.swift */,
 			);
@@ -557,6 +560,7 @@
 				5AD267E8FBB6B13E6FD2C76D /* AppGroup.swift in Sources */,
 				57076ECDA6EBE841E86D8C65 /* AppSection.swift in Sources */,
 				A974C342DD7E078C373DD3AB /* AppSettings.swift in Sources */,
+				742A2D5968E4A55DD058415D /* BackgroundWork.swift in Sources */,
 				7628AB482F4A656530F0A8EA /* CalibrationCard.swift in Sources */,
 				A9121F72974DA1C55CEA6A9E /* FrameCapture.swift in Sources */,
 				FDB96BFBCFB2836978D26760 /* GlucoseActivityAttributes.swift in Sources */,

@@ -139,7 +139,7 @@ final class ReadingPipeline {
             context.insert(GlucoseReading(sensorSerial: serial, sample: sample, correction: correction))
         }
         do {
-            try context.save()
+            try BackgroundWork.run("Save readings") { try context.save() }
         } catch {
             log.error("save failed: \(error.localizedDescription, privacy: .public)")
             context.rollback()
@@ -229,7 +229,7 @@ final class ReadingPipeline {
 
     private func save() -> Bool {
         do {
-            try context.save()
+            try BackgroundWork.run("Save calibration") { try context.save() }
             return true
         } catch {
             log.error("save failed: \(error.localizedDescription, privacy: .public)")
